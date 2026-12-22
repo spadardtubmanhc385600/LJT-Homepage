@@ -31,5 +31,28 @@ jobs:
         run: bundle exec jekyll build --baseurl "/LJT-Homepage"
         env:
           JEKYLL_ENV: production
-      - name: List generated pages
-        run: find _site -maxdepth 2 -type f | sort
+      - name: Verify rendered content
+        run: |
+          echo "=== Home page section headings ==="
+          grep -o '<h2[^>]*>[^<]*' _site/index.html
+          echo "=== Publication titles recorded on the home page ==="
+          grep -o 'SynLogic: Synthesizing[^<]*' _site/index.html
+          grep -o 'On the Perception Bottleneck[^<]*' _site/index.html
+          grep -o 'On the Universal Truthfulness[^<]*' _site/index.html
+          grep -o 'In-Context Sharpness[^<]*' _site/index.html
+          grep -o 'C-Eval: A Multi-Level[^<]*' _site/index.html
+          grep -o 'Composing Parameter-Efficient[^<]*' _site/index.html
+          echo "=== Contact links on the home page ==="
+          grep -o 'href="mailto:[^"]*"' _site/index.html
+          grep -o 'href="https://github.com/Vicent0205"' _site/index.html
+          grep -o 'href="https://twitter.com/junteng88716710"' _site/index.html
+          echo "=== Avatar check ==="
+          grep -o 'author__avatar' _site/index.html || echo "No placeholder avatar rendered"
+          echo "=== Publications page entry count ==="
+          grep -o 'archive__item-title' _site/publications/index.html | wc -l
+          echo "=== Publications page links ==="
+          grep -o 'href="[^"]*publication/[^"]*"' _site/publications/index.html
+          echo "=== Publications page venues and years ==="
+          grep -o 'Published in <i>[^<]*</i>, [0-9]*' _site/publications/index.html
+          echo "=== Leftover template content check ==="
+          grep -l 'Paper Title Number\|Your Name\|GitHub University\|Red Brick University\|Skill 1' _site/index.html _site/cv/index.html _site/publications/index.html || echo "No leftover template content"
